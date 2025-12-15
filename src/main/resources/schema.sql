@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS cliente(
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(55) NOT NULL,
+    cpf VARCHAR(11),
+    idade INT
+);
