@@ -2,6 +2,8 @@ services:
   api-est-mscliente:
     build: .
     image: api-est-mscliente:0.0.1
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
     container_name: api-est-mscliente
     ports:
       - "9004:9004"

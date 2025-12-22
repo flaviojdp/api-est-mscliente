@@ -9,5 +9,8 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:21-jdk-jammy
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
+
+ARG EUREKA_SERVER=api-est-discovery
+
 EXPOSE 9004
 ENTRYPOINT ["java", "-jar", "app.jar"]
