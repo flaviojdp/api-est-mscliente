@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -22,14 +23,20 @@ public class ClienteController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Cliente>> findAll(){
+    public ResponseEntity<List<Cliente>> findAll() {
         return ResponseEntity.ok(clienteService.findAll());
     }
 
     @PostMapping
-    public ResponseEntity<Cliente> gravar(@RequestBody ClienteSaveRequest request){
+    public ResponseEntity<Cliente> gravar(@RequestBody ClienteSaveRequest request) {
         return ResponseEntity.ok(clienteService.save(
                 request.toModel()
         ));
+    }
+
+    @GetMapping(params = "cpf")
+    public ResponseEntity<Cliente> dadosCliente(@RequestParam("cpf") String cpf) {
+        return clienteService.findByCpf(cpf).map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }
